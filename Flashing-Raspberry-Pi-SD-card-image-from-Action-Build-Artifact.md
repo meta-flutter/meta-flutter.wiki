@@ -4,7 +4,7 @@ Process known to work on Linux and MacOSX
 
 ## Install Intel's bmap-tools
 
-Ubuntu: sudo apt-get install bmap-tools
+Ubuntu: `sudo apt-get install bmap-tools`
 
 Or if your target doesn't have a package available install from repo
 
@@ -50,9 +50,9 @@ Confirm nothing is mounted on device before continuing, or write step will fail.
 
 ## Copy image to SD card
 
-Using device determined from about replace {x} with letter of device.
+Using device determined from above replace `{x}` with letter of device.  MacOSX uses number opposed to letter.
 
-    sudo bmaptool copy  /dev/sd{x}
+    sudo bmaptool copy core-image-minimal-raspberrypi0-2w-64.wic.bz2 /dev/sd{x}
 
-For MacOSX use /dev/rdisk{x} instread of /dev/disk{x}.  r = raw
+For MacOSX use /dev/rdisk`{x}` instread of /dev/disk`{x}`.  r = raw
 
