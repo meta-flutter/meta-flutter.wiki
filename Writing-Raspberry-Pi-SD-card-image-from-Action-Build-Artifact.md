@@ -1,4 +1,4 @@
-# Flashing Raspberry Pi SD card image from Action Build Artifact
+# Writing Raspberry Pi SD card image from Action Build Artifact
 
 Process known to work on Linux and MacOSX
 
