@@ -16,7 +16,7 @@
 * Setup emulation environment per this page
   https://docs.automotivelinux.org/en/lamprey/#0_Getting_Started/1_Quickstart/Using_Ready_Made_Images
 
-* Note: Ensure your launch configuration maps development host 2222 to target 22.  This happens via `-netdev user,id=net0,hostfwd=tcp::2222-:22`, and is automatic if you follow the directions on the above link.
+* Note: Ensure your launch configuration maps development host 2222 to target 22.  This happens via `-netdev user,id=net0,hostfwd=tcp::2222-:22`, and is automatic if you follow the directions in the above link.
 
 * Launch image and enter `root` when prompted for login.  The image is setup by default for a blank password.
 
