@@ -34,7 +34,7 @@ Or from device
 # passwd -d weston
 ```
 
-* Once image is running copy custom_device.json from target image to your development host.
+* Once image is running copy custom_device.json from target image to your development host.  Presuming you have already installed ran Flutter tooling prior.  Otherwise you may need to issue `mkdir -p ~/.config/flutter`
 
   _***Note: this step will overwrite existing file if present***_
 
