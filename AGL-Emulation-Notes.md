@@ -31,7 +31,7 @@ ssh -p 2222 -o BatchMode=yes root@localhost passwd -d weston
 Or from device
 
 ```
-# passwd -d Weston
+# passwd -d weston
 ```
 
 * Once image is running copy custom_device.json from target image to your development host.
