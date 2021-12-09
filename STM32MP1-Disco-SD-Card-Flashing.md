@@ -35,6 +35,12 @@ Power Cycle between image downloads.
 
 Once done flashing SD card, set both boot switches to "11", and power cycle the device.
 
+## View Boot Output
+
+1. Connect micro USB cable from host to STLink connection on device.
+
+2. Open serial terminal on the enumerated serial port @ 115200 8N1
+
 ## Tested On
 
 * Mac Book Pro M1/Max
