@@ -33,6 +33,8 @@ https://github.com/meta-flutter/meta-flutter/actions/workflows/dunfell-stm32mp15
 
 Power Cycle between image downloads.
 
+Once done flashing SD card, set both boot switches to "11", and power cycle the device.
+
 ## Tested On
 
 * Mac Book Pro M1/Max
