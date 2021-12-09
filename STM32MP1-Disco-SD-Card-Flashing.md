@@ -59,6 +59,8 @@ Once done flashing SD card, set both boot switches to "11", and power cycle the 
       Operating System: ST OpenSTLinux - EGLfs - (A Yocto Project Based Distro) 3.1-snapshot-20211111 (dunfell)
                 Kernel: Linux 5.10.10
           Architecture: arm
+    root@stm32mp1-disco:~# uname -a
+    Linux stm32mp1-disco 5.10.10 #1 SMP PREEMPT Sat Jan 23 15:04:06 UTC 2021 armv7l armv7l armv7l GNU/Linux
 ```
 
 ## Tested On
