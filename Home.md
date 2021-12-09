@@ -4,4 +4,4 @@ Welcome to the meta-flutter wiki!
 
 [[Writing Raspberry Pi SD card image from Action Build Artifact|Writing-Raspberry-Pi-SD-card-image-from-Action-Build-Artifact]]
 
-[[STM32MP1 Disco|STM32MP1-Disco-SD-Card-Flashing]]
+[[STM32MP1 Disco Notes|STM32MP1-Disco-Notes]]
