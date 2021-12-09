@@ -1,0 +1,47 @@
+# STM32MP1 Disco SD Card Flashing
+
+## Download Build Artifact
+
+Download artifact from:
+https://github.com/meta-flutter/meta-flutter/actions/workflows/dunfell-stm32mp15.yml
+
+## Device setup
+
+1. Connect USB-C connections on both ends of device.  The one nearest SD card is the power.
+
+2. Set boot switches to "00" while power to device is off
+
+3. Insert SD Card into SD slot
+
+4. Power on device and confirm it is enumerating on host using `lsusb`.  You should see something like this:
+
+```
+    Bus 002 Device 001: ID 0483:df11 STMicroelectronics DFU in HS Mode @Device ID /0x500, @Revision ID /0x0000  Serial: 0025002B3030510D32313933
+```
+
+## STM32 CubeProgrammer
+
+1. Download and install STM32 CubeProgrammer:  https://www.st.com/en/development-tools/stm32cubeprog.html
+
+2. Select USB, DFU device `USB1`, and select Connect.
+
+3. Navigate to the root of the build artifact folder.  Select .tsv file from one of the flashlayout_st-image-core/* folders.
+
+4. Update binaries path to point to root of the build artifact folder
+
+5. Click Download.  This will write the SD card, and status update is reflected on the device screen.
+
+Power Cycle between image downloads.
+
+## Tested On
+
+* Mac Book Pro M1/Max
+
+* Ubuntu 20
+
+* Fedora 34
+
+## Video Reference
+
+https://www.youtube.com/watch?v=Ot8B30tc-3E
+
