@@ -35,19 +35,29 @@ Power Cycle between image downloads.
 
 Once done flashing SD card, set both boot switches to "11", and power cycle the device.
 
-## View Boot Output
+
+## Access Terminal
 
 1. Connect micro USB cable from host to STLink connection on device.
 
 2. Open serial terminal on the enumerated serial port @ 115200 8N1
 
+```
+    brew install minicom
+    minicom -D tty.usbmodem1202 -b 115200
+
+    ...
+    ST OpenSTLinux - EGLfs - (A Yocto Project Based Distro) 3.1-snapshot stm32mp1-disco ttySTM0
+
+    stm32mp1-disco login: root (automatic login)
+
+    root@stm32mp1-disco:~#
+```
+
 ## Tested On
 
-* Mac Book Pro M1/Max
+* Mac Book Pro M1 Max
 
-* Ubuntu 20
-
-* Fedora 34
 
 ## Video Reference
 
