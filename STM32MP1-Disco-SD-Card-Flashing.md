@@ -51,7 +51,14 @@ Once done flashing SD card, set both boot switches to "11", and power cycle the 
 
     stm32mp1-disco login: root (automatic login)
 
-    root@stm32mp1-disco:~#
+    root@stm32mp1-disco:~# hostnamectl
+       Static hostname: stm32mp1-disco
+             Icon name: computer
+            Machine ID: 85b3585870bd46ad8c2b0406d20be875
+               Boot ID: 7cf8e520b3ab4c09b97eba2a09ee8aac
+      Operating System: ST OpenSTLinux - EGLfs - (A Yocto Project Based Distro) 3.1-snapshot-20211111 (dunfell)
+                Kernel: Linux 5.10.10
+          Architecture: arm
 ```
 
 ## Tested On
