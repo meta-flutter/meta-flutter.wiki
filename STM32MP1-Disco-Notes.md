@@ -47,19 +47,15 @@ Once done flashing SD card, set both boot switches to "11", and power cycle the 
     minicom -D tty.usbmodem1202 -b 115200
 
     ...
-    ST OpenSTLinux - EGLfs - (A Yocto Project Based Distro) 3.1-snapshot stm32mp1-disco ttySTM0
-
-    stm32mp1-disco login: root (automatic login)
-
-    root@stm32mp1-disco:~# hostnamectl
+    root@stm32mp1-disco:/usr/bin# hostnamectl
        Static hostname: stm32mp1-disco
              Icon name: computer
-            Machine ID: 85b3585870bd46ad8c2b0406d20be875
-               Boot ID: 7cf8e520b3ab4c09b97eba2a09ee8aac
-      Operating System: ST OpenSTLinux - EGLfs - (A Yocto Project Based Distro) 3.1-snapshot-20211111 (dunfell)
+            Machine ID: 4a3c4f85e9104841ac3860d59d52f4e0
+               Boot ID: 08b088bd05ea485aa9e7e6ad5427db7c
+      Operating System: ST OpenSTLinux - Weston - (A Yocto Project Based Distro) 3.1-snapshot-20211210 (dunfell)
                 Kernel: Linux 5.10.10
           Architecture: arm
-    root@stm32mp1-disco:~# uname -a
+    root@stm32mp1-disco:/usr/bin# uname -a
     Linux stm32mp1-disco 5.10.10 #1 SMP PREEMPT Sat Jan 23 15:04:06 UTC 2021 armv7l armv7l armv7l GNU/Linux
 ```
 
