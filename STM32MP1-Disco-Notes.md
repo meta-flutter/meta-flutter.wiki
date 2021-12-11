@@ -9,7 +9,7 @@ https://github.com/meta-flutter/meta-flutter/actions/workflows/dunfell-stm32mp15
 
 ## STM32MP1 Disco SD Card Flashing
 
-### Flashing via dd (fastest)
+### Image SD card via dd
 
 #### Create raw image
 
@@ -68,14 +68,12 @@ Unmount any partitions that are mounted on device using `sudo unmount /run/media
 Write raw image create in above step
 
 ```
-sudo dd if=FlashLayout_sdcard_stm32mp157c-dk2-trusted.raw of=/dev/rdisk4
+sudo dd if=FlashLayout_sdcard_stm32mp157c-dk2-trusted.raw of=/dev/sdb
 ```
-
-Note the use of /dev/rdisk{n}.  This is required on a Mac, and doesn't apply to other Linux flavors.
 
 Power off device, insert SD card, and power on device.
 
-## Flashing via STM32 CubeProgrammer (very slow)
+## Flashing via STM32 CubeProgrammer (Mac OSX)
 
 ### Device setup
 
@@ -130,6 +128,10 @@ Once done flashing SD card, set both boot switches to "11", and power cycle the 
     root@stm32mp1-disco:/usr/bin# uname -a
     Linux stm32mp1-disco 5.10.10 #1 SMP PREEMPT Sat Jan 23 15:04:06 UTC 2021 armv7l armv7l armv7l GNU/Linux
 ```
+
+## Flutter Application Load time on Discovery Unit
+
+Launching ivi-homescreen + engine runtime=debug + Flutter Gallery takes ~23 seconds to load.  I suspect the bottleneck is due to slow SD performance.  I suspect a system that implements storage via eMMC will load at a much more reasonable speed.  I would never suggest implementing a system that runs off of an SD card, ever.
 
 ## Tested On
 
