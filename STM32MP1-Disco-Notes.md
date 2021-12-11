@@ -1,11 +1,83 @@
-# STM32MP1 Disco SD Card Flashing
+# Flashing Image
 
 ## Download Build Artifact
 
-Download artifact from:
+Download and extract artifact.  
+
+Artifact can be found here:
 https://github.com/meta-flutter/meta-flutter/actions/workflows/dunfell-stm32mp15.yml
 
-## Device setup
+## STM32MP1 Disco SD Card Flashing
+
+### Flashing via dd (fastest)
+
+#### Create raw image
+
+Navigate to root of extracted build artifact
+
+Run
+```
+$ ./scripts/create_sdcard_from_flashlayout.sh ./flashlayout_st-image-weston/trusted/FlashLayout_sdcard_stm32mp157c-dk2-trusted.tsv 
+Create Raw empty image: ./flashlayout_st-image-weston/trusted/../../FlashLayout_sdcard_stm32mp157c-dk2-trusted.raw of 1536MB
+Create partition table:
+[CREATED] part 1:    fsbl1 [partition size 256.0 KiB]
+[CREATED] part 2:    fsbl2 [partition size 256.0 KiB]
+[CREATED] part 3:      fip [partition size 4.0 MiB]
+[CREATED] part 4:     boot [partition size 64.0 MiB]
+[CREATED] part 5: vendorfs [partition size 16.0 MiB]
+[CREATED] part 6:   rootfs [partition size 746.0 MiB]
+[CREATED] part 7:   userfs [partition size 705.5 MiB]
+
+Partition table from ./flashlayout_st-image-weston/trusted/../../FlashLayout_sdcard_stm32mp157c-dk2-trusted.raw
+
+Populate raw image with image content:
+[ FILLED ] part 1:    fsbl1, image: arm-trusted-firmware/tf-a-stm32mp157c-dk2-sdcard.stm32 
+[ FILLED ] part 2:    fsbl2, image: arm-trusted-firmware/tf-a-stm32mp157c-dk2-sdcard.stm32 
+[ FILLED ] part 3:      fip, image: fip/fip-stm32mp157c-dk2-trusted.bin 
+[ FILLED ] part 4:     boot, image: st-image-bootfs-openstlinux-weston-stm32mp1-disco.ext4 
+[ FILLED ] part 5: vendorfs, image: st-image-vendorfs-openstlinux-weston-stm32mp1-disco.ext4 
+[ FILLED ] part 6:   rootfs, image: st-image-weston-openstlinux-weston-stm32mp1-disco.ext4 
+[ FILLED ] part 7:   userfs, image: st-image-userfs-openstlinux-weston-stm32mp1-disco.ext4 
+
+###########################################################################
+###########################################################################
+
+RAW IMAGE generated: ./flashlayout_st-image-weston/trusted/../../FlashLayout_sdcard_stm32mp157c-dk2-trusted.raw
+
+WARNING: before to use the command dd, please umount all the partitions
+	associated to SDCARD.
+    sudo umount `lsblk --list | grep mmcblk0 | grep part | gawk '{ print $7 }' | tr '\n' ' '`
+
+To put this raw image on sdcard:
+    sudo dd if=./flashlayout_st-image-weston/trusted/../../FlashLayout_sdcard_stm32mp157c-dk2-trusted.raw of=/dev/mmcblk0 bs=8M conv=fdatasync status=progress
+
+(mmcblk0 can be replaced by:
+     sdX if it's a device dedicated to receive the raw image 
+          (where X can be a, b, c, d, e)
+
+###########################################################################
+###########################################################################
+```
+
+#### Write raw image to SD Card
+
+Find state and name of SD card plugged into host.  On Mac use `diskutil list`, and on Ubuntu/Fedora use `lsblk`.
+
+Unmount any partitions that are mounted on device using `sudo unmount /run/media/joel/boot`, etc
+
+Write raw image create in above step
+
+```
+sudo dd if=FlashLayout_sdcard_stm32mp157c-dk2-trusted.raw of=/dev/rdisk4
+```
+
+Note the use of /dev/rdisk{n}.  This is required on a Mac, and doesn't apply to other Linux flavors.
+
+Power off device, insert SD card, and power on device.
+
+## Flashing via STM32 CubeProgrammer (very slow)
+
+### Device setup
 
 1. Connect USB-C connections on both ends of device.  The one nearest SD card is the power.
 
@@ -19,7 +91,7 @@ https://github.com/meta-flutter/meta-flutter/actions/workflows/dunfell-stm32mp15
     Bus 002 Device 001: ID 0483:df11 STMicroelectronics DFU in HS Mode @Device ID /0x500, @Revision ID /0x0000  Serial: 0025002B3030510D32313933
 ```
 
-## STM32 CubeProgrammer
+### STM32 CubeProgrammer
 
 1. Download and install STM32 CubeProgrammer:  https://www.st.com/en/development-tools/stm32cubeprog.html
 
@@ -63,8 +135,8 @@ Once done flashing SD card, set both boot switches to "11", and power cycle the 
 
 * Mac Book Pro M1 Max
 
+## References
 
-## Video Reference
+https://wiki.st.com/stm32mpu/wiki/How_to_populate_the_SD_card_with_dd_command
 
 https://www.youtube.com/watch?v=Ot8B30tc-3E
-
