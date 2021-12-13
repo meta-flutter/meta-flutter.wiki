@@ -129,6 +129,61 @@ Once done flashing SD card, set both boot switches to "11", and power cycle the 
     Linux stm32mp1-disco 5.10.10 #1 SMP PREEMPT Sat Jan 23 15:04:06 UTC 2021 armv7l armv7l armv7l GNU/Linux
 ```
 
+## Debugging with Custom Device
+
+```
+{
+  "custom-devices": [
+    {
+      "id": "stm32mp1-disco",
+      "label": "STM32MP1 Disco",
+      "sdkNameAndVersion": "STM32MP1 Discovery Board",
+      "platform": "linux-arm64",
+      "enabled": true,
+      "ping": [
+        "ping",
+        "-c",
+        "1",
+        "-W",
+        "400",
+        "stm32mp1-disco"
+      ],
+      "pingSuccessRegex": "ttl=",
+      "postBuild": null,
+      "install": [
+        "scp",
+        "-r",
+        "-o",
+        "BatchMode=yes",
+        "${localPath}",
+        "root@stm32mp1-disco:/tmp/${appName}"
+      ],
+      "uninstall": [
+        "ssh",
+        "-o",
+        "BatchMode=yes",
+        "root@stm32mp1-disco",
+        "rm -rf \"/tmp/${appName}\""
+      ],
+      "runDebug": [
+        "ssh",
+        "-o",
+        "BatchMode=yes",
+        "root@stm32mp1-disco",
+        "kill -9 `pidof homescreen` || true && XDG_RUNTIME_DIR=/run/user/0 /usr/bin/homescreen --w=800 --h=480 --f --a=/tmp/${appName} --observatory-host=192.168.0.85"
+      ],
+      "forwardPort": null,
+      "forwardPortSuccessRegex": "Linux",
+      "screenshot": null
+    }
+  ]
+}
+```
+
+The only configuration I found to work is using fixed IP address via `--observatory-host=192.168.0.85`.  This is the IPv4 address of `stm32mp1-disco.local`.  Using `0.0.0.0` has no impact, and no configuration of port forwarding worked as expected.  This may be isolated to using Mac OSX as host.  Port forwarding may work fine on Ubuntu, Fedora, etc (TBD).
+
+A number of the commands via debug menu will cause a crash.
+
 ## Flutter Application Load time on Discovery Unit
 
 Launching ivi-homescreen + engine runtime=debug + Flutter Gallery takes ~23 seconds to load.  I suspect the bottleneck is due to slow SD performance.  I suspect a system that implements storage via eMMC will load at a much more reasonable speed.  I would never suggest implementing a system that runs off of an SD card, ever.
