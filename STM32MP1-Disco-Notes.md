@@ -182,13 +182,15 @@ Once done flashing SD card, set both boot switches to "11", and power cycle the 
 
 The only configuration I found to work is using fixed IP address via `--observatory-host=192.168.0.85`.  This is the IPv4 address of `stm32mp1-disco.local`.  Using `0.0.0.0` has no impact, and no configuration of port forwarding worked as expected.  This may be isolated to using Mac OSX as host.  Port forwarding may work fine on Ubuntu, Fedora, etc (TBD).
 
-A number of the commands via debug menu will cause a crash.
+If you are using a Mac and don't have Chrome installed using 'v' for Flutter Dev Tools will cause a crash.
+
+https://github.com/flutter/flutter/issues/95142
 
 ## Flutter Application Load time on Discovery Unit
 
-Launching ivi-homescreen + engine runtime=debug + Flutter Gallery takes ~23 seconds to load.  I suspect the bottleneck is due to slow SD performance.  I suspect a system that implements storage via eMMC will load at a much more reasonable speed.  I would never suggest implementing a system that runs off of an SD card, ever.
+Launching ivi-homescreen + engine runtime=debug + Flutter Gallery takes ~23 seconds to load.  I suspect the bottleneck is slow SD performance.  I suspect a system that boots from eMMC would be much better.
 
-## Tested On
+## Tested with
 
 * Mac Book Pro M1 Max
 
