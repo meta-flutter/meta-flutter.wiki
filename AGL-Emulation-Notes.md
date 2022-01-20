@@ -60,6 +60,35 @@ Enter your favorite project directory
     flutter run --debug
 ```
 
+## M1 Mac setup
+
+    brew install qemu
+
+Download and install VNC Viewer
+Setup localhost connection.  It will fail until emulation image is running
+
+Download "agl-image-flutterdev-qemuarm64-linux" image here: https://github.com/meta-flutter/meta-flutter/actions/runs/1541771798
+
+cd downloads/agl-image-flutterdev-qemuarm64-linux
+
+Launch image:
+
+    qemu-system-aarch64 -cpu cortex-a57 -machine virt -nographic \
+          -net nic,model=virtio,macaddr=52:54:00:12:34:58 \
+          -net user -m 2048 -monitor none -smp 2 -soundhw hda -device usb-ehci \
+          -device virtio-rng-pci -device VGA,vgamem_mb=64,edid=on \
+          -device qemu-xhci -device usb-tablet -device usb-kbd -vnc :0 \
+          -kernel Image-qemuarm64.bin -append "console=ttyAMA0,115200 root=/dev/vda verbose systemd.log_color=false " \
+          -drive format=raw,file=agl-image-flutterdev-qemuarm64.ext4 \
+          -snapshot
+
+Imediately Launch VNC Viewer using localhost.  You should see the Splash screen.
+
+
+    systemctl start homescreen
+
+You will eventually see the Flutter Gallery Application running.
+
 ## Tested environments
 
 * Mac Book Pro (x86_64) using [UTM](https://mac.getutm.app)
@@ -68,4 +97,4 @@ Enter your favorite project directory
 
 * Ubuntu 20 (x86_64) using command line qemu per AGL docs
 
-* Mac (M1/M1Max) - use the aarch64 build.  Will provide qemu-aarch64 command sequence once I sort it out.
+* Mac (M1/M1Max) - via aarch64 build.  Investigating touch latency.  May be related to virtualgl setup.
