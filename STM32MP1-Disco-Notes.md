@@ -17,8 +17,7 @@ Navigate to root of extracted build artifact
 
 Run
 ```
-$ ./scripts/create_sdcard_from_flashlayout.sh ./flashlayout_st-image-weston/trusted/FlashLayout_sdcard_stm32mp157c-dk2-trusted.tsv 
-Create Raw empty image: ./flashlayout_st-image-weston/trusted/../../FlashLayout_sdcard_stm32mp157c-dk2-trusted.raw of 1536MB
+$ . ./scripts/create_sdcard_from_flashlayout.sh ./flashlayout_st-image-core/trusted/FlashLayout_sdcard_stm32mp157c-dk2-trusted.tsvCreate Raw empty image: ./flashlayout_st-image-core/trusted/../../FlashLayout_sdcard_stm32mp157c-dk2-trusted.raw of 1536MB
 Create partition table:
 [CREATED] part 1:    fsbl1 [partition size 256.0 KiB]
 [CREATED] part 2:    fsbl2 [partition size 256.0 KiB]
@@ -28,28 +27,28 @@ Create partition table:
 [CREATED] part 6:   rootfs [partition size 746.0 MiB]
 [CREATED] part 7:   userfs [partition size 705.5 MiB]
 
-Partition table from ./flashlayout_st-image-weston/trusted/../../FlashLayout_sdcard_stm32mp157c-dk2-trusted.raw
+Partition table from ./flashlayout_st-image-core/trusted/../../FlashLayout_sdcard_stm32mp157c-dk2-trusted.raw
 
 Populate raw image with image content:
 [ FILLED ] part 1:    fsbl1, image: arm-trusted-firmware/tf-a-stm32mp157c-dk2-sdcard.stm32 
 [ FILLED ] part 2:    fsbl2, image: arm-trusted-firmware/tf-a-stm32mp157c-dk2-sdcard.stm32 
 [ FILLED ] part 3:      fip, image: fip/fip-stm32mp157c-dk2-trusted.bin 
-[ FILLED ] part 4:     boot, image: st-image-bootfs-openstlinux-weston-stm32mp1-disco.ext4 
-[ FILLED ] part 5: vendorfs, image: st-image-vendorfs-openstlinux-weston-stm32mp1-disco.ext4 
-[ FILLED ] part 6:   rootfs, image: st-image-weston-openstlinux-weston-stm32mp1-disco.ext4 
-[ FILLED ] part 7:   userfs, image: st-image-userfs-openstlinux-weston-stm32mp1-disco.ext4 
+[ FILLED ] part 4:     boot, image: st-image-bootfs-openstlinux-eglfs-stm32mp1-disco.ext4 
+[ FILLED ] part 5: vendorfs, image: st-image-vendorfs-openstlinux-eglfs-stm32mp1-disco.ext4 
+[ FILLED ] part 6:   rootfs, image: st-image-core-openstlinux-eglfs-stm32mp1-disco.ext4 
+[ FILLED ] part 7:   userfs, image: st-image-userfs-openstlinux-eglfs-stm32mp1-disco.ext4 
 
 ###########################################################################
 ###########################################################################
 
-RAW IMAGE generated: ./flashlayout_st-image-weston/trusted/../../FlashLayout_sdcard_stm32mp157c-dk2-trusted.raw
+RAW IMAGE generated: ./flashlayout_st-image-core/trusted/../../FlashLayout_sdcard_stm32mp157c-dk2-trusted.raw
 
 WARNING: before to use the command dd, please umount all the partitions
 	associated to SDCARD.
     sudo umount `lsblk --list | grep mmcblk0 | grep part | gawk '{ print $7 }' | tr '\n' ' '`
 
 To put this raw image on sdcard:
-    sudo dd if=./flashlayout_st-image-weston/trusted/../../FlashLayout_sdcard_stm32mp157c-dk2-trusted.raw of=/dev/mmcblk0 bs=8M conv=fdatasync status=progress
+    sudo dd if=./flashlayout_st-image-core/trusted/../../FlashLayout_sdcard_stm32mp157c-dk2-trusted.raw of=/dev/mmcblk0 bs=8M conv=fdatasync status=progress
 
 (mmcblk0 can be replaced by:
      sdX if it's a device dedicated to receive the raw image 
