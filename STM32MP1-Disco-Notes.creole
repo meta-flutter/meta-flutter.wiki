@@ -152,6 +152,7 @@ Linux stm32mp1-disco 5.10.10 #1 SMP PREEMPT Sat Jan 23 15:04:06 UTC 2021 armv7l 
 //Requires patching Flutter SDK for use with anything other than master and dev channel.//
 
 ```
+$ flutter config --clear-features
 $ flutter config --enable-custom-devices
 Setting "enable-custom-devices" value to "true".
 
@@ -178,10 +179,13 @@ Enter the command executed on the remote device for taking a screenshot. (exampl
 Would you like to add the custom device to the config now? [Y/n] (empty for default)
 y
 Successfully added custom device to config file at "/home/joel/.config/flutter/custom_devices.json".
-nano /home/joel/.config/flutter/custom_devices.json
-```
-Modify platform from null to "linux-arm"
+$ flutter devices
+1 connected device:
 
+STM32MP1 Disco (mobile) • stm32mp1-disco.local • linux-arm64 • STM32MP1 Discovery Board
+```
+
+Known working config
 ```
 {
   "custom-devices": [
@@ -189,7 +193,7 @@ Modify platform from null to "linux-arm"
       "id": "stm32mp1_disco",
       "label": "STM32MP1 Disco",
       "sdkNameAndVersion": "STM32MP1 Discovery Board",
-      "platform": "linux-arm",
+      "platform": null,
       "enabled": true,
       "ping": [
         "ping",
@@ -240,17 +244,25 @@ Modify platform from null to "linux-arm"
 }
 ```
 
+Confirm device is communicating
+```
+$ flutter devices
+1 connected device:
+
+STM32MP1 Disco (mobile) • stm32mp1-disco.local • linux-arm64 • STM32MP1 Discovery Board
+```
+
 Copy Program from host to /tmp/${appName}
 ```
-flutter install -v
+flutter install
 ```
 
 Run Program on Target from /tmp/${appName}
 ```
-flutter run -v
+flutter run
 ```
+After `flutter run` connect with Visual Studio Code flutter debug, and everything should work.
 
-The only configuration I found to work is using fixed IP address via `--observatory-host=192.168.0.85`.  This is the IPv4 address of `stm32mp1-disco.local`.  Using `0.0.0.0` has no impact, and no configuration of port forwarding worked as expected.  This may be isolated to using Mac OSX as host.  Port forwarding may work fine on Ubuntu, Fedora, etc (TBD).
 
 If you are using a Mac and don't have Chrome installed using 'v' for Flutter Dev Tools will cause a crash.
 
