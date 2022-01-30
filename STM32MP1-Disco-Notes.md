@@ -67,7 +67,7 @@ Unmount any partitions that are mounted on device using `sudo unmount /run/media
 Write raw image create in above step
 
 ```
-sudo dd if=FlashLayout_sdcard_stm32mp157c-dk2-trusted.raw of=/dev/sdb
+sudo dd if=FlashLayout_sdcard_stm32mp157c-dk2-trusted.raw of=/dev/sdb bs=1M conv=fdatasync status=progress
 ```
 
 Power off device, insert SD card, and power on device.
