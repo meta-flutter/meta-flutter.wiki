@@ -223,7 +223,16 @@ Modify platform from null to "linux-arm"
         "root@stm32mp1-disco.local",
         "kill -9 `pidof flutter-pi` || true && /usr/bin/flutter-pi /tmp/${appName}"
       ],
-      "forwardPort": null,
+      forwardPort": [
+        "ssh",
+        "-o",
+        "BatchMode=yes",
+        "-o",
+        "ExitOnForwardFailure=yes",
+        "-L",
+        "127.0.0.1:${hostPort}:127.0.0.1:${devicePort}",
+        "root@stm32mp1-disco.local"
+      ],
       "forwardPortSuccessRegex": "Linux",
       "screenshot": null
     }
