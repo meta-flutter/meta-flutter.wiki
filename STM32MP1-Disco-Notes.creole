@@ -111,6 +111,7 @@ Once done flashing SD card, set both boot switches to "11", and power cycle the 
 
 2. Open serial terminal on the enumerated serial port @ 115200 8N1
 
+MAC OS-X
 ```
     brew install minicom
     minicom -D tty.usbmodem1202 -b 115200
@@ -128,16 +129,67 @@ Once done flashing SD card, set both boot switches to "11", and power cycle the 
     Linux stm32mp1-disco 5.10.10 #1 SMP PREEMPT Sat Jan 23 15:04:06 UTC 2021 armv7l armv7l armv7l GNU/Linux
 ```
 
+Ubuntu
+```
+sudo apt-get install -y minicom
+sudo minicom -D /dev/ttyACM0 -b 115200
+
+...
+root@stm32mp1-disco:~# hostnamectl
+   Static hostname: stm32mp1-disco
+         Icon name: computer
+        Machine ID: cc47bf2bdef4450598b68af5df474dc4
+           Boot ID: 32089019077841df9210741e2d7d7c49
+  Operating System: ST OpenSTLinux - EGLfs - (A Yocto Project Based Distro) 3.1-snapshot-20220126 (dunfell)
+            Kernel: Linux 5.10.10
+      Architecture: arm
+root@stm32mp1-disco:~# uname -a
+Linux stm32mp1-disco 5.10.10 #1 SMP PREEMPT Sat Jan 23 15:04:06 UTC 2021 armv7l armv7l armv7l GNU/Linux
+```
+
 ## Debugging with Custom Device
+
+//Requires patching Flutter SDK for use with anything other than master and dev channel.//
+
+```
+$ flutter config --enable-custom-devices
+Setting "enable-custom-devices" value to "true".
+
+You may need to restart any open editors for them to read new settings.
+$ flutter custom-devices add
+Please enter the id you want to device to have. Must contain only alphanumeric or underscore characters. (example: pi)
+stm32mp1_disco
+Please enter the label of the device, which is a slightly more verbose name for the device. (example: Raspberry Pi)
+STM32MP1 Disco
+SDK name and version (example: Raspberry Pi 4 Model B+)
+STM32MP1 Discovery Board
+Should the device be enabled? [Y/n] (empty for default)
+y
+Please enter the hostname or IPv4/v6 address of the device. (example: raspberrypi)
+stm32mp1-disco.local
+Please enter the username used for ssh-ing into the remote device. (example: pi, empty for no username)
+root
+Please enter the command executed on the remote device for starting the app. "/tmp/${appName}" is the path to the asset bundle. (example: flutter-pi /tmp/${appName})
+kill -9 `pidof flutter-pi` || true && /usr/bin/flutter-pi /tmp/${appName}
+Should the device use port forwarding? Using port forwarding is the default because it works in all cases, however if your remote device has a static IP address and you have a way of specifying the
+"--observatory-host=<ip>" engine option, you might prefer not using port forwarding. [Y/n] (empty for default)
+n
+Enter the command executed on the remote device for taking a screenshot. (example: fbgrab /tmp/screenshot.png && cat /tmp/screenshot.png | base64 | tr -d ' \n\t', empty for no screenshotting support)
+Would you like to add the custom device to the config now? [Y/n] (empty for default)
+y
+Successfully added custom device to config file at "/home/joel/.config/flutter/custom_devices.json".
+nano /home/joel/.config/flutter/custom_devices.json
+```
+Modify platform from null to "linux-arm"
 
 ```
 {
   "custom-devices": [
     {
-      "id": "stm32mp1-disco",
+      "id": "stm32mp1_disco",
       "label": "STM32MP1 Disco",
       "sdkNameAndVersion": "STM32MP1 Discovery Board",
-      "platform": "linux-arm64",
+      "platform": "linux-arm",
       "enabled": true,
       "ping": [
         "ping",
@@ -145,7 +197,7 @@ Once done flashing SD card, set both boot switches to "11", and power cycle the 
         "1",
         "-W",
         "400",
-        "stm32mp1-disco"
+        "stm32mp1-disco.local"
       ],
       "pingSuccessRegex": "ttl=",
       "postBuild": null,
@@ -155,7 +207,7 @@ Once done flashing SD card, set both boot switches to "11", and power cycle the 
         "-o",
         "BatchMode=yes",
         "${localPath}",
-        "root@stm32mp1-disco:/tmp/${appName}"
+        "root@stm32mp1-disco.local:/tmp/${appName}"
       ],
       "uninstall": [
         "ssh",
@@ -168,8 +220,8 @@ Once done flashing SD card, set both boot switches to "11", and power cycle the 
         "ssh",
         "-o",
         "BatchMode=yes",
-        "root@stm32mp1-disco",
-        "kill -9 `pidof homescreen` || true && XDG_RUNTIME_DIR=/run/user/0 /usr/bin/homescreen --w=800 --h=480 --f --a=/tmp/${appName} --observatory-host=192.168.0.85"
+        "root@stm32mp1-disco.local",
+        "kill -9 `pidof flutter-pi` || true && /usr/bin/flutter-pi /tmp/${appName}"
       ],
       "forwardPort": null,
       "forwardPortSuccessRegex": "Linux",
@@ -179,18 +231,25 @@ Once done flashing SD card, set both boot switches to "11", and power cycle the 
 }
 ```
 
+Copy Program from host to /tmp/${appName}
+```
+flutter install -v
+```
+
+Run Program on Target from /tmp/${appName}
+```
+flutter run -v
+```
+
 The only configuration I found to work is using fixed IP address via `--observatory-host=192.168.0.85`.  This is the IPv4 address of `stm32mp1-disco.local`.  Using `0.0.0.0` has no impact, and no configuration of port forwarding worked as expected.  This may be isolated to using Mac OSX as host.  Port forwarding may work fine on Ubuntu, Fedora, etc (TBD).
 
 If you are using a Mac and don't have Chrome installed using 'v' for Flutter Dev Tools will cause a crash.
 
 https://github.com/flutter/flutter/issues/95142
 
-## Flutter Application Load time on Discovery Unit
-
-Launching ivi-homescreen + engine runtime=debug + Flutter Gallery takes ~23 seconds to load.  I suspect the bottleneck is slow SD performance.  I suspect a system that boots from eMMC would be much better.
-
 ## Tested with
 
+* Ubuntu 20
 * Mac Book Pro M1 Max
 
 ## References
