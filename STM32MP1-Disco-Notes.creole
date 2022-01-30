@@ -1,17 +1,17 @@
-# Flashing Image
+**Flashing Image**
 
-## Download Build Artifact
+1. Download Build Artifact
 
-Download and extract artifact.  
+2. Download and extract artifact.  
 
 Artifact can be found here:
 https://github.com/meta-flutter/meta-flutter/actions/workflows/dunfell-stm32mp15.yml
 
-## STM32MP1 Disco SD Card Flashing
+**STM32MP1 Disco SD Card Flashing**
 
-### Image SD card via dd
+Image SD card via dd
 
-#### Create raw image
+Create raw image
 
 Navigate to root of extracted build artifact
 
@@ -58,7 +58,7 @@ To put this raw image on sdcard:
 ###########################################################################
 ```
 
-#### Write raw image to SD Card
+**Write raw image to SD Card**
 
 Find state and name of SD card plugged into host.  On Mac use `diskutil list`, and on Ubuntu/Fedora use `lsblk`.
 
@@ -72,9 +72,9 @@ sudo dd if=FlashLayout_sdcard_stm32mp157c-dk2-trusted.raw of=/dev/sdb bs=1M conv
 
 Power off device, insert SD card, and power on device.
 
-## Flashing via STM32 CubeProgrammer (Mac OSX)
+**Flashing via STM32 CubeProgrammer (Mac OSX)**
 
-### Device setup
+Device setup
 
 1. Connect USB-C connections on both ends of device.  The one nearest SD card is the power.
 
@@ -88,7 +88,7 @@ Power off device, insert SD card, and power on device.
     Bus 002 Device 001: ID 0483:df11 STMicroelectronics DFU in HS Mode @Device ID /0x500, @Revision ID /0x0000  Serial: 0025002B3030510D32313933
 ```
 
-### STM32 CubeProgrammer
+**STM32 CubeProgrammer**
 
 1. Download and install STM32 CubeProgrammer:  https://www.st.com/en/development-tools/stm32cubeprog.html
 
@@ -105,7 +105,7 @@ Power Cycle between image downloads.
 Once done flashing SD card, set both boot switches to "11", and power cycle the device.
 
 
-## Access Terminal
+**Access Terminal**
 
 1. Connect micro USB cable from host to STLink connection on device.
 
@@ -147,7 +147,7 @@ root@stm32mp1-disco:~# uname -a
 Linux stm32mp1-disco 5.10.10 #1 SMP PREEMPT Sat Jan 23 15:04:06 UTC 2021 armv7l armv7l armv7l GNU/Linux
 ```
 
-## Debugging with Custom Device
+**Debugging with Custom Device**
 
 //Requires patching Flutter SDK for use with anything other than master and dev channel.//
 
@@ -247,7 +247,7 @@ If you are using a Mac and don't have Chrome installed using 'v' for Flutter Dev
 
 https://github.com/flutter/flutter/issues/95142
 
-## Tested with
+**Tested using**
 
 * Ubuntu 20
 * Mac Book Pro M1 Max
