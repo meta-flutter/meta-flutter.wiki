@@ -2,6 +2,6 @@ Welcome to the meta-flutter wiki!
 
 [[AGL Emulation Notes|AGL-Emulation-Notes]]
 
-[[Writing Raspberry Pi SD card image from Action Build Artifact|Writing-Raspberry-Pi-SD-card-image-from-Action-Build-Artifact]]
+[[Image Raspberry Pi SD card|Image-Raspberry-Pi-SD-card]]
 
 [[STM32MP1 Disco Notes|STM32MP1-Disco-Notes]]
