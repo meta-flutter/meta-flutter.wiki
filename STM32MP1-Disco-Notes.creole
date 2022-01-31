@@ -286,7 +286,7 @@ https://github.com/flutter/flutter/issues/95142
 * Ubuntu 20
 * Mac Book Pro M1 Max
 
-## References
+**References**
 
 https://wiki.st.com/stm32mpu/wiki/How_to_populate_the_SD_card_with_dd_command
 
