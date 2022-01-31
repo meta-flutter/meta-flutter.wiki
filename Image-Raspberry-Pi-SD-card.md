@@ -1,4 +1,4 @@
-# Writing Raspberry Pi SD card image from Action Build Artifact
+# Image Raspberry Pi SD card
 
 Process known to work on Linux and MacOSX
 
@@ -54,5 +54,5 @@ Using device determined from above replace `{x}` with letter of device.  MacOSX 
 
     sudo bmaptool copy core-image-minimal-raspberrypi0-2w-64.wic.bz2 /dev/sd{x}
 
-For MacOSX use /dev/rdisk`{x}` instread of /dev/disk`{x}`.  r = raw
+For MacOSX use /dev/rdisk`{x}` instead of /dev/disk`{x}`.  r = raw
 
