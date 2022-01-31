@@ -174,7 +174,7 @@ Please enter the command executed on the remote device for starting the app. "/t
 kill -9 `pidof flutter-pi` || true && /usr/bin/flutter-pi /tmp/${appName}
 Should the device use port forwarding? Using port forwarding is the default because it works in all cases, however if your remote device has a static IP address and you have a way of specifying the
 "--observatory-host=<ip>" engine option, you might prefer not using port forwarding. [Y/n] (empty for default)
-n
+y
 Enter the command executed on the remote device for taking a screenshot. (example: fbgrab /tmp/screenshot.png && cat /tmp/screenshot.png | base64 | tr -d ' \n\t', empty for no screenshotting support)
 Would you like to add the custom device to the config now? [Y/n] (empty for default)
 y
@@ -217,7 +217,7 @@ Known working config
         "ssh",
         "-o",
         "BatchMode=yes",
-        "root@stm32mp1-disco",
+        "root@stm32mp1-disco.local",
         "rm -rf \"/tmp/${appName}\""
       ],
       "runDebug": [
