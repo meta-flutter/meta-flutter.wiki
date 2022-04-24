@@ -1,3 +1,5 @@
+#Timezone Data
+
 To set image default timezone, set `DEFAULT_TIMEZONE` in your local.conf file.
 
 `echo 'DEFAULT_TIMEZONE = "America/Los_Angeles"' >> conf/local.conf`
