@@ -1,4 +1,4 @@
-#Timezone Data
+# Timezone Data
 
 To set image default timezone, set `DEFAULT_TIMEZONE` in your local.conf file.
 
