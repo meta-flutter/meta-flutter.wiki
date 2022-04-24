@@ -1,4 +1,4 @@
-# Wayland Keyboad Profiles
+# Wayland Keyboard Configuration
 
 Wayland uses libxkbcommon for Keyboard support
 
@@ -33,4 +33,3 @@ echo 'IMAGE_INSTALL:append = " xkeyboard-config' >> ./conf/local.conf
 ```
 
 https://www.freedesktop.org/wiki/Software/XKeyboardConfig/
-
