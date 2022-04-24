@@ -25,7 +25,12 @@ Each directory should have one or more of the following subdirectories:
 
 [libxkbcommon user configuration documentation](https://xkbcommon.org/doc/current/md_doc_user_configuration.html)
 
-To include keyboard profiles in Yocto image, include the recipe `xkeyboard-config`
+To include keyboard profiles in Yocto image, include the recipe `xkeyboard-config` in your image.
+
+Example
+```
+echo 'IMAGE_INSTALL:append = " xkeyboard-config' >> ./conf/local.conf
+```
 
 https://www.freedesktop.org/wiki/Software/XKeyboardConfig/
 
