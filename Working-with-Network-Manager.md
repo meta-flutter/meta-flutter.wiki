@@ -24,7 +24,7 @@ nmcli dev wifi list
 
 ## Connect to SSID with password
 ```
-nmcli dev wifi connect <ssid> password "<password"
+nmcli --ask dev wifi connect <ssid>
 ```
 
 ## Connect to SSID without password
