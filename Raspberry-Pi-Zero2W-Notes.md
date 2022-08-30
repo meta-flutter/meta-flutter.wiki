@@ -16,7 +16,7 @@ https://github.com/meta-flutter/meta-flutter/blob/kirkstone/tools/flutter_worksp
 
 Target Command in Weston Terminal window
 ```
-flutter-auto --b=/usr/local/flutter/gallery --f --observatory-host=0.0.0.0
+flutter-auto --b=/usr/local/flutter/gallery --f --observatory-host=0.0.0.0 --observatory-port=1234
 ```
 
 Host Terminal Window
@@ -30,7 +30,7 @@ Open VS Code Terminal Window
 ```
 $ cd app/gallery
 $ flutter pub get
-$ flutter attach --device-id=pi-zero2w-weston --debug-url http://192.168.0.105:43685/hJukL39VGVc= -vv
+$ flutter attach --device-id=pi-zero2w-weston --debug-url http://192.168.0.105:1234/hJukL39VGVc= -vv
 ```
 
 Look at target side Flutter debug message for observatory URL.  Use this URL in above attach command.
