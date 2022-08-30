@@ -12,6 +12,7 @@ https://github.com/meta-flutter/meta-flutter/blob/kirkstone/tools/flutter_worksp
 ```
 
 custom-device config `pi-zero2w-weston`
+
 https://github.com/meta-flutter/meta-flutter/blob/kirkstone/tools/flutter_workspace_config.json#L118
 
 Target Command in Weston Terminal window
