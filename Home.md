@@ -1,6 +1,6 @@
 Welcome to the meta-flutter wiki!
 
-[[AGL Emulation Notes|AGL-Emulation-Notes]]
+[[Debugging Flutter App with AGL Emulation Image|Debugging-Flutter-App-with-AGL-Emulation-Image]]
 
 [[Image Raspberry Pi SD card|Image-Raspberry-Pi-SD-card]]
 
