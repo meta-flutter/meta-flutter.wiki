@@ -29,6 +29,7 @@ $ code .
 Open VS Code Terminal Window
 ```
 $ cd app/gallery
+$ flutter pub get
 $ flutter attach --device-id=pi-zero2w-weston --debug-url http://192.168.0.105:43685/hJukL39VGVc= -vv
 ```
 
