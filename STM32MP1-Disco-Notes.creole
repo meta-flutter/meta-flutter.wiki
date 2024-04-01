@@ -16,41 +16,93 @@ Create raw image
 Navigate to root of extracted build artifact
 
 
-Run (eglfs/weston image)
+Run (v23.07.26 core-image-weston)
 ```
-$ . scripts/create_sdcard_from_flashlayout.sh flashlayout_st-image-core/trusted/FlashLayout_sdcard_stm32mp157c-dk2-trusted.tsv
-Create Raw empty image: ./flashlayout_st-image-core/trusted/../../FlashLayout_sdcard_stm32mp157c-dk2-trusted.raw of 1536MB
+cd tmp-glibc/deploy/images/stm32mp15-disco
+bash -C ./scripts/create_sdcard_from_flashlayout.sh flashlayout_core-image-weston/optee/FlashLayout_sdcard_stm32mp157f-dk2-optee.tsv 
+Create Raw empty image: flashlayout_core-image-weston/optee/../../FlashLayout_sdcard_stm32mp157f-dk2-optee.raw of 4608MB
 Create partition table:
-[CREATED] part 1:    fsbl1 [partition size 256.0 KiB]
-[CREATED] part 2:    fsbl2 [partition size 256.0 KiB]
-[CREATED] part 3:      fip [partition size 4.0 MiB]
-[CREATED] part 4:     boot [partition size 64.0 MiB]
-[CREATED] part 5: vendorfs [partition size 16.0 MiB]
-[CREATED] part 6:   rootfs [partition size 746.0 MiB]
-[CREATED] part 7:   userfs [partition size 705.5 MiB]
+[CREATED] part 01:      fsbl1 [partition size 256.0 KiB]
+[CREATED] part 02:      fsbl2 [partition size 256.0 KiB]
+[CREATED] part 03:  metadata1 [partition size 256.0 KiB]
+[CREATED] part 04:  metadata2 [partition size 256.0 KiB]
+[CREATED] part 05:      fip-a [partition size 4.0 MiB]
+[CREATED] part 06:      fip-b [partition size 4.0 MiB]
+[CREATED] part 07: u-boot-env [partition size 512.0 KiB]
+[CREATED] part 08:     bootfs [partition size 64.0 MiB]
+[CREATED] part 09:   vendorfs [partition size 16.0 MiB]
+[CREATED] part 10:     rootfs [partition size 3.0 GiB]
+[CREATED] part 11:     userfs [partition size 1.4 GiB]
 
-Partition table from ./flashlayout_st-image-core/trusted/../../FlashLayout_sdcard_stm32mp157c-dk2-trusted.raw
+Partition table from flashlayout_core-image-weston/optee/../../FlashLayout_sdcard_stm32mp157f-dk2-optee.raw
+Disk flashlayout_core-image-weston/optee/../../FlashLayout_sdcard_stm32mp157f-dk2-optee.raw: 9437184 sectors, 4.5 GiB
+Sector size (logical): 512 bytes
+Disk identifier (GUID): 0F87F13E-C109-402A-92A1-D6677F8FCDEC
+Partition table holds up to 128 entries
+Main partition table begins at sector 2 and ends at sector 33
+First usable sector is 34, last usable sector is 9437150
+Partitions will be aligned on 2-sector boundaries
+Total free space is 0 sectors (0 bytes)
+
+Number  Start (sector)    End (sector)  Size       Code  Name
+   1              34             545   256.0 KiB   8301  fsbl1
+   2             546            1057   256.0 KiB   8301  fsbl2
+   3            1058            1569   256.0 KiB   8301  metadata1
+   4            1570            2081   256.0 KiB   8301  metadata2
+   5            2082           10273   4.0 MiB     FFFF  fip-a
+   6           10274           18465   4.0 MiB     FFFF  fip-b
+   7           18466           19489   512.0 KiB   8301  u-boot-env
+   8           19490          150561   64.0 MiB    8300  bootfs
+   9          150562          183329   16.0 MiB    8300  vendorfs
+  10          183330         6474785   3.0 GiB     8300  rootfs
+  11         6474786         9437150   1.4 GiB     8300  userfs
+
+Partition GUID code: 19D5DF83-11B0-457B-BE2C-7559C13142A5 (Unknown)
+Partition unique GUID: 4FD84C93-54EF-463F-A7EF-AE25FF887087
+First sector: 2082 (at 1.0 MiB)
+Last sector: 10273 (at 5.0 MiB)
+Partition size: 8192 sectors (4.0 MiB)
+Attribute flags: 0000000000000000
+Partition name: 'fip-a'
+
+Partition GUID code: 19D5DF83-11B0-457B-BE2C-7559C13142A5 (Unknown)
+Partition unique GUID: 09C54952-D5BF-45AF-ACEE-335303766FB3
+First sector: 10274 (at 5.0 MiB)
+Last sector: 18465 (at 9.0 MiB)
+Partition size: 8192 sectors (4.0 MiB)
+Attribute flags: 0000000000000000
+Partition name: 'fip-b'
+
+Partition GUID code: 0FC63DAF-8483-4772-8E79-3D69D8477DE4 (Linux filesystem)
+Partition unique GUID: E91C4E10-16E6-4C0E-BD0E-77BECF4A3582
+First sector: 183330 (at 89.5 MiB)
+Last sector: 6474785 (at 3.1 GiB)
+Partition size: 6291456 sectors (3.0 GiB)
+Attribute flags: 0000000000000000
+Partition name: 'rootfs'
 
 Populate raw image with image content:
-[ FILLED ] part 1:    fsbl1, image: arm-trusted-firmware/tf-a-stm32mp157c-dk2-sdcard.stm32 
-[ FILLED ] part 2:    fsbl2, image: arm-trusted-firmware/tf-a-stm32mp157c-dk2-sdcard.stm32 
-[ FILLED ] part 3:      fip, image: fip/fip-stm32mp157c-dk2-trusted.bin 
-[ FILLED ] part 4:     boot, image: st-image-bootfs-openstlinux-eglfs-stm32mp1-disco.ext4 
-[ FILLED ] part 5: vendorfs, image: st-image-vendorfs-openstlinux-eglfs-stm32mp1-disco.ext4 
-[ FILLED ] part 6:   rootfs, image: st-image-core-openstlinux-eglfs-stm32mp1-disco.ext4 
-[ FILLED ] part 7:   userfs, image: st-image-userfs-openstlinux-eglfs-stm32mp1-disco.ext4 
+[ FILLED ] part 01:      fsbl1, image: arm-trusted-firmware/tf-a-stm32mp157f-dk2-sdcard.stm32 
+[ FILLED ] part 02:      fsbl2, image: arm-trusted-firmware/tf-a-stm32mp157f-dk2-sdcard.stm32 
+[ FILLED ] part 03:  metadata1, image: arm-trusted-firmware/metadata.bin 
+[ FILLED ] part 04:  metadata2, image: arm-trusted-firmware/metadata.bin 
+[ FILLED ] part 05:      fip-a, image: fip/fip-stm32mp157f-dk2-optee.bin 
+[ FILLED ] part 08:     bootfs, image: st-image-bootfs-openstlinux-weston-stm32mp15-disco.ext4 
+[ FILLED ] part 09:   vendorfs, image: st-image-vendorfs-openstlinux-weston-stm32mp15-disco.ext4 
+[ FILLED ] part 10:     rootfs, image: core-image-weston-openstlinux-weston-stm32mp15-disco.ext4 
+[ FILLED ] part 11:     userfs, image: st-image-userfs-openstlinux-weston-stm32mp15-disco.ext4 
 
 ###########################################################################
 ###########################################################################
 
-RAW IMAGE generated: ./flashlayout_st-image-core/trusted/../../FlashLayout_sdcard_stm32mp157c-dk2-trusted.raw
+RAW IMAGE generated: flashlayout_core-image-weston/optee/../../FlashLayout_sdcard_stm32mp157f-dk2-optee.raw
 
 WARNING: before to use the command dd, please umount all the partitions
 	associated to SDCARD.
     sudo umount `lsblk --list | grep mmcblk0 | grep part | gawk '{ print $7 }' | tr '\n' ' '`
 
 To put this raw image on sdcard:
-    sudo dd if=./flashlayout_st-image-core/trusted/../../FlashLayout_sdcard_stm32mp157c-dk2-trusted.raw of=/dev/mmcblk0 bs=8M conv=fdatasync status=progress
+    sudo dd if=flashlayout_core-image-weston/optee/../../FlashLayout_sdcard_stm32mp157f-dk2-optee.raw of=/dev/mmcblk0 bs=8M conv=fdatasync status=progress
 
 (mmcblk0 can be replaced by:
      sdX if it's a device dedicated to receive the raw image 
@@ -291,100 +343,3 @@ https://github.com/flutter/flutter/issues/95142
 https://wiki.st.com/stm32mpu/wiki/How_to_populate_the_SD_card_with_dd_command
 
 https://www.youtube.com/watch?v=Ot8B30tc-3E
-
-## stm32mp157 v23.07.26 core-image-weston
-```
-cd tmp-glibc/deploy/images/stm32mp15-disco
-bash -C ./scripts/create_sdcard_from_flashlayout.sh flashlayout_core-image-weston/optee/FlashLayout_sdcard_stm32mp157f-dk2-optee.tsv 
-Create Raw empty image: flashlayout_core-image-weston/optee/../../FlashLayout_sdcard_stm32mp157f-dk2-optee.raw of 4608MB
-Create partition table:
-[CREATED] part 01:      fsbl1 [partition size 256.0 KiB]
-[CREATED] part 02:      fsbl2 [partition size 256.0 KiB]
-[CREATED] part 03:  metadata1 [partition size 256.0 KiB]
-[CREATED] part 04:  metadata2 [partition size 256.0 KiB]
-[CREATED] part 05:      fip-a [partition size 4.0 MiB]
-[CREATED] part 06:      fip-b [partition size 4.0 MiB]
-[CREATED] part 07: u-boot-env [partition size 512.0 KiB]
-[CREATED] part 08:     bootfs [partition size 64.0 MiB]
-[CREATED] part 09:   vendorfs [partition size 16.0 MiB]
-[CREATED] part 10:     rootfs [partition size 3.0 GiB]
-[CREATED] part 11:     userfs [partition size 1.4 GiB]
-
-Partition table from flashlayout_core-image-weston/optee/../../FlashLayout_sdcard_stm32mp157f-dk2-optee.raw
-Disk flashlayout_core-image-weston/optee/../../FlashLayout_sdcard_stm32mp157f-dk2-optee.raw: 9437184 sectors, 4.5 GiB
-Sector size (logical): 512 bytes
-Disk identifier (GUID): 0F87F13E-C109-402A-92A1-D6677F8FCDEC
-Partition table holds up to 128 entries
-Main partition table begins at sector 2 and ends at sector 33
-First usable sector is 34, last usable sector is 9437150
-Partitions will be aligned on 2-sector boundaries
-Total free space is 0 sectors (0 bytes)
-
-Number  Start (sector)    End (sector)  Size       Code  Name
-   1              34             545   256.0 KiB   8301  fsbl1
-   2             546            1057   256.0 KiB   8301  fsbl2
-   3            1058            1569   256.0 KiB   8301  metadata1
-   4            1570            2081   256.0 KiB   8301  metadata2
-   5            2082           10273   4.0 MiB     FFFF  fip-a
-   6           10274           18465   4.0 MiB     FFFF  fip-b
-   7           18466           19489   512.0 KiB   8301  u-boot-env
-   8           19490          150561   64.0 MiB    8300  bootfs
-   9          150562          183329   16.0 MiB    8300  vendorfs
-  10          183330         6474785   3.0 GiB     8300  rootfs
-  11         6474786         9437150   1.4 GiB     8300  userfs
-
-Partition GUID code: 19D5DF83-11B0-457B-BE2C-7559C13142A5 (Unknown)
-Partition unique GUID: 4FD84C93-54EF-463F-A7EF-AE25FF887087
-First sector: 2082 (at 1.0 MiB)
-Last sector: 10273 (at 5.0 MiB)
-Partition size: 8192 sectors (4.0 MiB)
-Attribute flags: 0000000000000000
-Partition name: 'fip-a'
-
-Partition GUID code: 19D5DF83-11B0-457B-BE2C-7559C13142A5 (Unknown)
-Partition unique GUID: 09C54952-D5BF-45AF-ACEE-335303766FB3
-First sector: 10274 (at 5.0 MiB)
-Last sector: 18465 (at 9.0 MiB)
-Partition size: 8192 sectors (4.0 MiB)
-Attribute flags: 0000000000000000
-Partition name: 'fip-b'
-
-Partition GUID code: 0FC63DAF-8483-4772-8E79-3D69D8477DE4 (Linux filesystem)
-Partition unique GUID: E91C4E10-16E6-4C0E-BD0E-77BECF4A3582
-First sector: 183330 (at 89.5 MiB)
-Last sector: 6474785 (at 3.1 GiB)
-Partition size: 6291456 sectors (3.0 GiB)
-Attribute flags: 0000000000000000
-Partition name: 'rootfs'
-
-Populate raw image with image content:
-[ FILLED ] part 01:      fsbl1, image: arm-trusted-firmware/tf-a-stm32mp157f-dk2-sdcard.stm32 
-[ FILLED ] part 02:      fsbl2, image: arm-trusted-firmware/tf-a-stm32mp157f-dk2-sdcard.stm32 
-[ FILLED ] part 03:  metadata1, image: arm-trusted-firmware/metadata.bin 
-[ FILLED ] part 04:  metadata2, image: arm-trusted-firmware/metadata.bin 
-[ FILLED ] part 05:      fip-a, image: fip/fip-stm32mp157f-dk2-optee.bin 
-[ FILLED ] part 08:     bootfs, image: st-image-bootfs-openstlinux-weston-stm32mp15-disco.ext4 
-[ FILLED ] part 09:   vendorfs, image: st-image-vendorfs-openstlinux-weston-stm32mp15-disco.ext4 
-[ FILLED ] part 10:     rootfs, image: core-image-weston-openstlinux-weston-stm32mp15-disco.ext4 
-[ FILLED ] part 11:     userfs, image: st-image-userfs-openstlinux-weston-stm32mp15-disco.ext4 
-
-###########################################################################
-###########################################################################
-
-RAW IMAGE generated: flashlayout_core-image-weston/optee/../../FlashLayout_sdcard_stm32mp157f-dk2-optee.raw
-
-WARNING: before to use the command dd, please umount all the partitions
-	associated to SDCARD.
-    sudo umount `lsblk --list | grep mmcblk0 | grep part | gawk '{ print $7 }' | tr '\n' ' '`
-
-To put this raw image on sdcard:
-    sudo dd if=flashlayout_core-image-weston/optee/../../FlashLayout_sdcard_stm32mp157f-dk2-optee.raw of=/dev/mmcblk0 bs=8M conv=fdatasync status=progress
-
-(mmcblk0 can be replaced by:
-     sdX if it's a device dedicated to receive the raw image 
-          (where X can be a, b, c, d, e)
-
-###########################################################################
-###########################################################################
-```
-
